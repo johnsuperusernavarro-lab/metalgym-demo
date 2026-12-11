@@ -228,6 +228,30 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke
 .box ul{margin:0;padding-left:18px}
 .box li{margin-bottom:6px}
 .box p{font-size:15px;color:var(--mut);margin:0}
+.lead2{max-width:68ch;color:var(--mut);font-size:17px;margin:6px 0 0}
+.qform{margin-top:20px}
+.qname{max-width:420px;margin-bottom:14px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qc{background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.qc.full{grid-column:1/-1}
+.qc h3{font-size:16px;line-height:1.35;margin:0 0 6px;display:flex;gap:10px;align-items:flex-start}
+.qc h3 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acct);color:var(--acc);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:-1px}
+.qc .hint{font-size:13px;color:var(--mut);margin:0 0 10px 36px}
+.qc .fld{margin-left:36px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;margin:0;font-size:14px;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--ln);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover span{border-color:var(--ln2)}
+.chip input:checked+span{background:var(--acct);border-color:var(--acc);color:var(--hd);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px;width:1px!important;height:1px;min-height:0!important;opacity:0}
+.qsend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.qmsg{margin-top:14px;border-radius:16px;padding:14px 16px;color:var(--hd)}
+.qmsg.ok{background:var(--mint)}
+.qmsg.err{background:var(--peach)}
+.qmsg .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:700px){.qgrid{grid-template-columns:minmax(0,1fr)}.qc .hint,.qc .fld{margin-left:0}}
 .qs{padding-left:20px;margin:16px 0 0;columns:2 320px;column-gap:36px}
 .qs li{margin-bottom:10px;break-inside:avoid}
 .src{font-size:13px;color:var(--mut);margin-top:18px}
@@ -290,21 +314,30 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke
   </div>
 </section>
 
-<section class="band" style="background:var(--card)">
+<section class="band" style="background:var(--card)" id="preguntas">
   <div class="in">
-    <h2>Preguntas para el cliente</h2>
-    <ol class="qs">
-      <li>¿Cuáles son todas las categorías y sus máquinas?</li>
-      <li>¿Los precios del catálogo incluyen IVA? En la demo se suma 15%.</li>
-      <li>¿Hasta cuánto descuento se puede dar sin autorización?</li>
-      <li>¿Flete e instalación se cobran aparte? ¿Con IVA?</li>
-      <li>¿Qué condiciones usan casi siempre (anticipo, entrega, garantía)?</li>
-      <li>¿Usan Contifico como sistema contable para el futuro borrador de factura?</li>
-      <li>¿Quiénes lo usarán: solo ella o también otros vendedores?</li>
-      <li>¿WhatsApp desde su número o uno de la empresa?</li>
-      <li>¿Tiene las fotos originales de las máquinas en buena calidad?</li>
-      <li>¿Lo usará más en computadora o en celular?</li>
-    </ol>
+    <h2>Preguntas para usted, mi hermana</h2>
+    <p class="lead2">Para que el programa quede hecho a su medida, me ayudaría mucho saber cómo trabaja usted. Responda con calma y con toda confianza: lo que no sepa lo puede dejar en blanco. Cuando termine, toque “Enviar mis respuestas” y me llegan directo al correo.</p>
+    <form class="qform" id="qf" novalidate>
+      <div class="qname"><label for="q0">Su nombre</label><input id="q0" name="Nombre" autocomplete="name" required></div>
+      <div class="qgrid">
+      <div class="qc full"><h3 id="qh1"><span class="n">1</span>¿Qué categorías de equipos maneja y qué máquinas van en cada una?</h3><p class="hint">Por ejemplo: «Piernas: prensa 45°, sentadilla hack…». Si tiene el catálogo completo, me lo puede pasar después.</p><div class="fld"><textarea name="1. Categorías y máquinas" rows="3" aria-labelledby="qh1"></textarea></div></div>
+      <div class="qc"><h3 id="qh2"><span class="n">2</span>Los precios de su catálogo, ¿ya incluyen IVA?</h3><p class="hint">En la demo le sumé el 15 % aparte.</p><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh2"><label class="chip"><input type="radio" name="2. Precios con IVA" value="Sí, ya incluyen IVA"><span>Sí, ya incluyen IVA</span></label><label class="chip"><input type="radio" name="2. Precios con IVA" value="No, el IVA va aparte"><span>No, el IVA va aparte</span></label><label class="chip"><input type="radio" name="2. Precios con IVA" value="Depende del equipo"><span>Depende del equipo</span></label></div></div></div>
+      <div class="qc"><h3 id="qh3"><span class="n">3</span>¿Hasta cuánto descuento puede dar sin tener que consultarlo?</h3><p class="hint">Así el programa le avisa cuando una cotización se pase de ese límite.</p><div class="fld"><input name="3. Descuento sin consultar" aria-labelledby="qh3" placeholder="Ej.: 10 %" autocomplete="off" style="max-width:220px"></div></div>
+      <div class="qc"><h3 id="qh4"><span class="n">4</span>El flete y la instalación, ¿cómo los cobra?</h3><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh4"><label class="chip"><input type="radio" name="4. Flete e instalación" value="Aparte, con IVA"><span>Aparte, con IVA</span></label><label class="chip"><input type="radio" name="4. Flete e instalación" value="Aparte, sin IVA"><span>Aparte, sin IVA</span></label><label class="chip"><input type="radio" name="4. Flete e instalación" value="Incluidos en el precio"><span>Incluidos en el precio</span></label><label class="chip"><input type="radio" name="4. Flete e instalación" value="Depende del caso"><span>Depende del caso</span></label></div></div></div>
+      <div class="qc"><h3 id="qh5"><span class="n">5</span>¿Qué condiciones pone casi siempre en sus cotizaciones?</h3><p class="hint">Anticipo, tiempo de entrega, garantía, validez de la oferta…</p><div class="fld"><textarea name="5. Condiciones de siempre" rows="3" aria-labelledby="qh5"></textarea></div></div>
+      <div class="qc"><h3 id="qh6"><span class="n">6</span>¿Qué sistema contable usa?</h3><p class="hint">Para preparar más adelante el borrador de factura.</p><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh6"><label class="chip"><input type="radio" name="6. Sistema contable" value="Contifico"><span>Contifico</span></label><label class="chip"><input type="radio" name="6. Sistema contable" value="Otro sistema"><span>Otro sistema</span></label><label class="chip"><input type="radio" name="6. Sistema contable" value="Ninguno por ahora"><span>Ninguno por ahora</span></label></div></div></div>
+      <div class="qc"><h3 id="qh7"><span class="n">7</span>¿Quién va a usar el programa?</h3><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh7"><label class="chip"><input type="radio" name="7. Quién lo usará" value="Solo yo"><span>Solo yo</span></label><label class="chip"><input type="radio" name="7. Quién lo usará" value="Yo y otros vendedores"><span>Yo y otros vendedores</span></label></div><label for="qx7" style="margin-top:12px">¿Cuántas personas en total?</label><input id="qx7" name="7b. Personas en total" placeholder="Ej.: 3" autocomplete="off" inputmode="numeric" style="max-width:160px"></div></div>
+      <div class="qc"><h3 id="qh8"><span class="n">8</span>Cuando envíe cotizaciones por WhatsApp, ¿desde qué número sería?</h3><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh8"><label class="chip"><input type="radio" name="8. Número de WhatsApp" value="Mi número personal"><span>Mi número personal</span></label><label class="chip"><input type="radio" name="8. Número de WhatsApp" value="El de la empresa"><span>El de la empresa</span></label><label class="chip"><input type="radio" name="8. Número de WhatsApp" value="Los dos"><span>Los dos</span></label></div></div></div>
+      <div class="qc"><h3 id="qh9"><span class="n">9</span>¿Tiene las fotos originales de sus máquinas en buena calidad?</h3><p class="hint">Con buenas fotos, las cotizaciones se ven mucho mejor.</p><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh9"><label class="chip"><input type="radio" name="9. Fotos de las máquinas" value="Sí, todas"><span>Sí, todas</span></label><label class="chip"><input type="radio" name="9. Fotos de las máquinas" value="Solo algunas"><span>Solo algunas</span></label><label class="chip"><input type="radio" name="9. Fotos de las máquinas" value="No, habría que tomarlas"><span>No, habría que tomarlas</span></label></div></div></div>
+      <div class="qc"><h3 id="qh10"><span class="n">10</span>¿Dónde usaría más el programa?</h3><div class="fld"><div class="opts" role="radiogroup" aria-labelledby="qh10"><label class="chip"><input type="radio" name="10. Dónde lo usará" value="En la computadora"><span>En la computadora</span></label><label class="chip"><input type="radio" name="10. Dónde lo usará" value="En el celular"><span>En el celular</span></label><label class="chip"><input type="radio" name="10. Dónde lo usará" value="En los dos por igual"><span>En los dos por igual</span></label></div></div></div>
+      <div class="qc"><h3 id="qh11"><span class="n">11</span>¿Hay algo más que le gustaría que haga el programa, o algo que le preocupe?</h3><p class="hint">Lo que se le ocurra, con toda confianza.</p><div class="fld"><textarea name="11. Algo más" rows="3" aria-labelledby="qh11"></textarea></div></div>
+      </div>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="qsend"><button class="btn" type="submit" id="qsb">Enviar mis respuestas</button><span class="note">Lo que escriba se guarda en este navegador hasta que lo envíe.</span></div>
+      <div id="qmsg" role="status" aria-live="polite"></div>
+    </form>
+    <div class="qmsg ok" id="qok" hidden tabindex="-1"><b>¡Muchas gracias, hermana!</b> Sus respuestas ya me llegaron. Dios le bendiga.<div style="margin-top:6px"><button class="lnk" type="button" id="qagain">Responder otra vez</button></div></div>
   </div>
 </section>
 
@@ -757,6 +790,31 @@ $('cfgBtn').addEventListener('click',()=>{sheet='cfg';preview=false;render()});
 $('guideOn').addEventListener('click',()=>{S.guide=true;S.seen={};go('home')});
 $('reset').addEventListener('click',()=>{const ui=S.ui;S=seed();S.ui=ui;go('home');toast('Demo reiniciada')});
 render();
+}
+</script>
+<script>
+{
+const f=document.getElementById('qf'),msg=document.getElementById('qmsg'),sb=document.getElementById('qsb'),ok=document.getElementById('qok'),KQ='metalgym-cuestionario';
+const TO=['johnsuperusernavarro','gmail.com'].join('@');
+const all=()=>{const o={};f.querySelectorAll('[name]').forEach(el=>{const k=el.name;if(k==='_honey')return;if(!(k in o))o[k]='';if(el.type==='radio'){if(el.checked)o[k]=el.value}else o[k]=el.value.trim()});return o};
+const txt=o=>Object.entries(o).map(([k,v])=>k+': '+(v||'—')).join('\n');
+const keep=()=>{try{localStorage.setItem(KQ,JSON.stringify(all()))}catch(e){}};
+try{const sv=JSON.parse(localStorage.getItem(KQ)||'{}');f.querySelectorAll('[name]').forEach(el=>{const v=sv[el.name];if(v==null||el.name==='_honey')return;if(el.type==='radio')el.checked=el.value===v;else el.value=v})}catch(e){}
+f.addEventListener('input',keep);f.addEventListener('change',keep);
+function fail(act,o){const sub='Cuestionario del programa de ventas · '+(o['Nombre']||'');
+ msg.className='qmsg err';msg.innerHTML='<b>No se pudo enviar desde aquí.</b> Sus respuestas siguen guardadas. Puede mandármelas por correo con este botón:'+(act?'<div class="note" style="margin-top:6px">El formulario todavía no está activado: busque el correo de FormSubmit y toque “Activate Form”.</div>':'')+'<div class="row"><a class="btn" id="qmail">Enviar por correo</a><button class="btn s" type="button" id="qcopy">Copiar respuestas</button></div>';
+ document.getElementById('qmail').href='mailto:'+TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt(o));
+ document.getElementById('qcopy').onclick=e=>{const b=e.currentTarget;navigator.clipboard.writeText(txt(o)).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo copiar'})}}
+f.addEventListener('submit',async e=>{e.preventDefault();const o=all();
+ if(!o['Nombre']){msg.className='qmsg err';msg.textContent='Escriba su nombre, por favor, para saber de quién son las respuestas.';document.getElementById('q0').focus();return}
+ sb.disabled=true;sb.textContent='Enviando…';msg.className='';msg.textContent='';
+ const body={_subject:'Cuestionario del programa de ventas · '+o['Nombre'],_template:'table',_captcha:'false',_honey:f.elements._honey.value};Object.entries(o).forEach(([k,v])=>{body[k]=v||'—'});
+ try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)==='true'){try{localStorage.removeItem(KQ)}catch(_){}f.reset();f.hidden=true;ok.hidden=false;ok.focus();return}
+  fail(/activ/i.test(j.message||''),o)}
+ catch(err){fail(false,o)}
+ finally{sb.disabled=false;sb.textContent='Enviar mis respuestas'}});
+document.getElementById('qagain').addEventListener('click',()=>{ok.hidden=true;f.hidden=false;msg.className='';msg.textContent='';document.getElementById('q0').focus()});
 }
 </script>
 </body>
