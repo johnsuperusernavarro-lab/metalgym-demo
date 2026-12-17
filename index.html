@@ -28,6 +28,34 @@ h1{font-size:26px;color:var(--hd);margin:0 0 6px;text-align:center;letter-spacin
 .btn:focus-visible{outline:3px solid #9bbcfb;outline-offset:2px}
 .nota{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
 .nota b{color:var(--ink);font-weight:600}
+.rec{max-width:1080px;margin:0 auto;padding:8px 20px 40px}
+.rec>h2{font-size:24px;color:var(--hd);text-align:center;margin:28px 0 6px}
+.rec>.sub{margin-bottom:20px}
+.pri{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px 22px;margin:0 0 22px}
+.pri h3{margin:0 0 10px;font-size:17px;color:var(--hd)}
+.pri ol{margin:0;padding-left:22px;line-height:1.6}
+.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px 0;background:var(--bg)}
+.tabs button{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.paso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:22px;align-items:start;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px;margin:14px 0}
+.tel .paso{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.paso .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#dfe8fd;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:10px}
+.paso h3{margin:0 0 8px;font-size:19px;color:var(--hd)}
+.paso p,.paso li{font-size:15px;line-height:1.55;margin:0 0 8px}
+.paso ul{margin:0 0 8px;padding-left:20px}
+.paso b{color:var(--hd)}
+.fotos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fotos a{display:block;flex:1 1 0;min-width:0}
+.tel .fotos{flex-wrap:nowrap}
+.tel .fotos a{flex:1 1 0;max-width:230px}
+.fotos img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--ln);box-shadow:0 6px 20px rgba(43,45,66,.08)}
+.tel .fotos img{border-radius:18px}
+.fotos.dos{flex-direction:column}
+.fotos.dos a{flex:none}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
+@media(max-width:820px){.paso,.tel .paso{grid-template-columns:1fr}}
+.sub a{color:var(--acc)}
+[hidden]{display:none!important}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 24px}
 </style>
 </head>
@@ -35,7 +63,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 24px}
 <header><img src="logo.png" alt="MetalGym"></header>
 <main>
   <h1>MetalGym Ventas</h1>
-  <p class="sub">Descargue el programa para la computadora o para el teléfono.</p>
+  <p class="sub">Descargue el programa para la computadora o para el teléfono. Más abajo está el <a href="#recorrido">recorrido</a> de cómo usarlo.</p>
   <div class="grid" id="grid">
     <section class="card" id="pc">
       <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
@@ -55,10 +83,49 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 24px}
     </section>
   </div>
 </main>
+<section class="rec" id="recorrido">
+  <h2>Recorrido</h2>
+  <p class="sub">Cómo usar el programa en la computadora y en el teléfono.</p>
+  <div class="pri"><h3>Para empezar</h3><ol>
+    <li>Instale el programa en la computadora.</li>
+    <li>Llene los datos de la empresa en <b>Ajustes › Empresa</b>.</li>
+    <li>Instale la app en cada teléfono y enlácelo con la computadora (mismo Wi-Fi).</li>
+    <li>Si quiere enviar correos desde el programa, conecte Gmail en <b>Ajustes › Correo</b>.</li>
+  </ol></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-pc" aria-controls="r-pc" aria-selected="true">Computadora</button>
+    <button role="tab" id="t-tel" aria-controls="r-tel" aria-selected="false">Teléfono</button>
+  </div>
+  <div id="r-pc" role="tabpanel" aria-labelledby="t-pc">
+    <article class="paso"><div><span class="n">1</span><h3>Datos de la empresa</h3><p>La primera vez, toque <b>Ajustes</b> (arriba a la derecha) › <b>Empresa</b>. Ahí van el logo, el nombre, el RUC, la dirección, los teléfonos y las redes.</p><p>Así salen en la cabecera de cada cotización en PDF. La vista previa de abajo muestra cómo queda.</p></div><div class="fotos"><a href="img/pc-11-ajustes-empresa.webp" target="_blank" rel="noopener"><img src="img/pc-11-ajustes-empresa.webp" alt="Ajustes, Empresa" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">2</span><h3>Inicio</h3><p>Muestra el resumen del mes: cuántos clientes hay que seguir hoy, las ventas, las cotizaciones y los productos del catálogo.</p><p>En <b>Para seguir hoy</b> aparecen los clientes a los que toca llamar o escribir, con el botón de WhatsApp a la mano.</p></div><div class="fotos"><a href="img/pc-01-inicio.webp" target="_blank" rel="noopener"><img src="img/pc-01-inicio.webp" alt="Pantalla de inicio" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">3</span><h3>Catálogo</h3><p>Todos los equipos de MetalGym por categoría, con foto, precio y características. Toque una categoría y luego un equipo para verlo completo y <b>Agregarlo a la cotización</b>.</p><ul><li><b>+ Producto</b> y <b>+ Categoría</b> para agregar nuevos.</li><li><b>Editar producto</b> para cambiar foto, precio o descripción.</li><li>Los más cotizados aparecen primero.</li></ul></div><div class="fotos dos"><a href="img/pc-05-categoria.webp" target="_blank" rel="noopener"><img src="img/pc-05-categoria.webp" alt="Una categoría del catálogo" loading="lazy"></a><a href="img/pc-06-producto.webp" target="_blank" rel="noopener"><img src="img/pc-06-producto.webp" alt="Detalle de un equipo" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">4</span><h3>Hacer una cotización</h3><p>En <b>Cotizar</b>: elija o cree el cliente y busque los equipos por nombre o código (o tráigalos desde el catálogo).</p><ul><li>Cambie la cantidad con <b>−</b> y <b>+</b>.</li><li>Con el lápiz se edita cada línea: nombre, descripción, precio, descuento e IVA 15% o 0%.</li><li><b>+ Personalizado</b> para algo a medida, con su foto. Si se va a repetir, se puede guardar en el catálogo.</li><li>En <b>Condiciones</b> van la validez, el anticipo, la entrega y la garantía.</li></ul><p>A la derecha se ve el total con IVA. <b>Vista previa del PDF</b> y luego <b>Guardar</b>: el número se pone solo.</p></div><div class="fotos dos"><a href="img/pc-02-cotizar.webp" target="_blank" rel="noopener"><img src="img/pc-02-cotizar.webp" alt="Nueva cotización" loading="lazy"></a><a href="img/pc-03-linea.webp" target="_blank" rel="noopener"><img src="img/pc-03-linea.webp" alt="Editar una línea" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">5</span><h3>Enviar al cliente</h3><p>Al guardar se abre la cotización tal como sale en el PDF. Desde ahí:</p><ul><li><b>Guardar PDF</b>, <b>WhatsApp</b> o <b>Correo</b> (con el PDF adjunto).</li><li><b>Marcar como vendida</b> cuando el cliente confirme.</li><li><b>Editar</b> crea una nueva versión con el mismo número.</li><li><b>Anular</b> la deja en el registro sin sumar; <b>Eliminar</b> la borra.</li></ul></div><div class="fotos"><a href="img/pc-07-cotizacion.webp" target="_blank" rel="noopener"><img src="img/pc-07-cotizacion.webp" alt="Cotización lista para enviar" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">6</span><h3>Cotizaciones</h3><p>Todas las cotizaciones con su total, y arriba el resumen del mes: lo cotizado, lo vendido y qué porcentaje se cierra. Se buscan por cliente, RUC o número, y se marcan como vendidas desde la misma lista.</p></div><div class="fotos"><a href="img/pc-08-cotizaciones.webp" target="_blank" rel="noopener"><img src="img/pc-08-cotizaciones.webp" alt="Lista de cotizaciones" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">7</span><h3>Clientes y seguimiento</h3><p>Cada cliente tiene su ficha: lo que ha cotizado, lo que compró, lo que más pide y su historial.</p><p>En <b>Seguimiento</b> se anota lo que se habló y la fecha del <b>próximo contacto</b>. Ese día el cliente aparece en <b>Para seguir hoy</b>.</p></div><div class="fotos"><a href="img/pc-10-cliente.webp" target="_blank" rel="noopener"><img src="img/pc-10-cliente.webp" alt="Ficha de un cliente" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">8</span><h3>Enlazar los teléfonos</h3><p>En <b>Teléfonos</b>, la computadora muestra un código QR para instalar la app en un teléfono conectado al mismo Wi-Fi.</p><p>Cuando un teléfono pide enlazarse, aparece un aviso con un código de 6 números: si es igual al del teléfono, toque <b>Enlazar</b>. Desde ahí las cotizaciones, los clientes y el catálogo se pasan solos entre todos, sin números repetidos.</p></div><div class="fotos dos"><a href="img/pc-14b-aceptar-telefono.webp" target="_blank" rel="noopener"><img src="img/pc-14b-aceptar-telefono.webp" alt="Aceptar un teléfono" loading="lazy"></a><a href="img/pc-15-telefono-enlazado.webp" target="_blank" rel="noopener"><img src="img/pc-15-telefono-enlazado.webp" alt="Teléfono enlazado" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">9</span><h3>Correo desde Gmail</h3><p>Para enviar las cotizaciones sin salir del programa, en <b>Ajustes › Correo</b>:</p><ul><li>La cuenta de Google tiene que tener activada la <b>verificación en dos pasos</b>.</li><li>Cree una <b>contraseña de aplicación</b> con el nombre «MetalGym Ventas» (los enlaces están en la misma pantalla).</li><li>Escriba el correo, pegue las 16 letras y toque <b>Conectar</b>.</li></ul><p>Se hace una vez en la computadora y una vez en cada teléfono. Los correos quedan en «Enviados» de Gmail.</p></div><div class="fotos"><a href="img/pc-13-correo.webp" target="_blank" rel="noopener"><img src="img/pc-13-correo.webp" alt="Ajustes, Correo" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">10</span><h3>Copias de seguridad</h3><p>Todo se guarda en la computadora, en <b>Documentos › MetalGym Ventas</b>, y cada día queda una copia en la carpeta «copias».</p><p>En <b>Ajustes › Datos y respaldo</b> se puede <b>Guardar una copia</b> en una memoria USB o en la nube, y cargarla en otra computadora. Ahí también se elige el número de la próxima cotización.</p></div><div class="fotos"><a href="img/pc-12-respaldo.webp" target="_blank" rel="noopener"><img src="img/pc-12-respaldo.webp" alt="Datos y respaldo" loading="lazy"></a></div></article>
+  </div>
+  <div id="r-tel" class="tel" role="tabpanel" aria-labelledby="t-tel">
+    <article class="paso"><div><span class="n">1</span><h3>Instalar y enlazar con la computadora</h3><p>Instale la app (botón de arriba o el QR de la pantalla <b>Teléfonos</b> de la computadora) y ábrala con el teléfono en el mismo Wi-Fi que la computadora.</p><ul><li>Arriba aparece la computadora: tóquela y luego toque su nombre.</li><li>El teléfono muestra un código de 6 números y la computadora el mismo: en la computadora toque <b>Enlazar</b>.</li><li>Listo: llegan las cotizaciones, los clientes y el catálogo.</li></ul><p>Si Android pregunta por <b>dispositivos cercanos</b>, toque <b>Permitir</b>: es para encontrar la computadora en el Wi-Fi.</p></div><div class="fotos"><a href="img/tel-00b-elegir-computadora.webp" target="_blank" rel="noopener"><img src="img/tel-00b-elegir-computadora.webp" alt="Elegir la computadora" loading="lazy"></a><a href="img/tel-00c-codigo.webp" target="_blank" rel="noopener"><img src="img/tel-00c-codigo.webp" alt="Código de enlace" loading="lazy"></a><a href="img/tel-00d-enlazado.webp" target="_blank" rel="noopener"><img src="img/tel-00d-enlazado.webp" alt="Enlazado" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">2</span><h3>Inicio</h3><p>El resumen del mes y <b>Para seguir hoy</b>: los clientes a los que toca escribir, con botones para <b>WhatsApp</b>, <b>Llamar</b> y <b>Listo</b>.</p><p>Arriba se ve si está al día con la computadora.</p></div><div class="fotos"><a href="img/tel-01-inicio.webp" target="_blank" rel="noopener"><img src="img/tel-01-inicio.webp" alt="Inicio en el teléfono" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">3</span><h3>Nueva cotización</h3><p>Toque <b>+ Nueva cotización</b>, elija el cliente y agregue los equipos por nombre o código, o desde <b>Ver catálogo</b>.</p><p>La app sugiere lo que suele cotizarse junto. Abajo se ve el total; toque <b>Guardar</b> y el número se pone solo, sin repetirse con la computadora ni con otros teléfonos.</p></div><div class="fotos"><a href="img/tel-06-cotizar.webp" target="_blank" rel="noopener"><img src="img/tel-06-cotizar.webp" alt="Nueva cotización en el teléfono" loading="lazy"></a><a href="img/tel-04-catalogo.webp" target="_blank" rel="noopener"><img src="img/tel-04-catalogo.webp" alt="Catálogo en el teléfono" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">4</span><h3>Enviar y marcar como vendida</h3><p>En cada cotización están <b>WhatsApp</b>, <b>Correo</b> y <b>Compartir PDF</b> (para mandar el PDF por cualquier app).</p><p>Cuando el cliente confirme, active <b>Vendida</b>. Con <b>⋯</b> arriba se edita (queda como nueva versión), se anula o se copia el resumen.</p></div><div class="fotos"><a href="img/tel-03-cotizacion.webp" target="_blank" rel="noopener"><img src="img/tel-03-cotizacion.webp" alt="Cotización en el teléfono" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">5</span><h3>Cotizaciones y clientes</h3><p>En <b>Cotizaciones</b> se filtran pendientes, vendidas y anuladas. Deslice una fila a la izquierda para marcarla vendida o anularla.</p><p>En <b>Clientes</b> está la ficha de cada uno, y se pueden importar clientes desde Excel.</p></div><div class="fotos"><a href="img/tel-02-cotizaciones.webp" target="_blank" rel="noopener"><img src="img/tel-02-cotizaciones.webp" alt="Cotizaciones en el teléfono" loading="lazy"></a><a href="img/tel-07-clientes.webp" target="_blank" rel="noopener"><img src="img/tel-07-clientes.webp" alt="Clientes en el teléfono" loading="lazy"></a></div></article>
+    <article class="paso"><div><span class="n">6</span><h3>Ajustes</h3><p>Con el engranaje de arriba:</p><ul><li><b>Computadora</b>: ver el enlace y <b>Sincronizar ahora</b>. Igual se sincroniza solo al abrir la app y después de cada cambio.</li><li><b>Correo</b>: conectar Gmail, igual que en la computadora.</li><li><b>Sonido y vibración</b>: sonidos bajitos y vibración suave, que se pueden apagar.</li></ul></div><div class="fotos"><a href="img/tel-08-ajustes.webp" target="_blank" rel="noopener"><img src="img/tel-08-ajustes.webp" alt="Ajustes del teléfono" loading="lazy"></a><a href="img/tel-09-computadora.webp" target="_blank" rel="noopener"><img src="img/tel-09-computadora.webp" alt="Enlace con la computadora" loading="lazy"></a></div></article>
+  </div>
+</section>
 <footer>© 2026 MetalGym</footer>
 <script>
-// En un teléfono, el instalador móvil va primero.
-if(/Android|iPhone|iPad/i.test(navigator.userAgent)){var g=document.getElementById('grid');g.insertBefore(document.getElementById('movil'),g.firstChild)}
+// En un teléfono, el instalador móvil y su recorrido van primero.
+var esTel=/Android|iPhone|iPad/i.test(navigator.userAgent);
+if(esTel){var g=document.getElementById('grid');g.insertBefore(document.getElementById('movil'),g.firstChild)}
+function pestana(cual){['pc','tel'].forEach(function(k){var on=k===cual;document.getElementById('t-'+k).setAttribute('aria-selected',on);document.getElementById('r-'+k).hidden=!on})}
+document.getElementById('t-pc').onclick=function(){pestana('pc')};
+document.getElementById('t-tel').onclick=function(){pestana('tel')};
+pestana(esTel?'tel':'pc');
 </script>
 </body>
 </html>
